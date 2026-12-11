@@ -2,7 +2,7 @@
 
 Proyecto final del curso **Sistemas Operativos y Laboratorio**, Facultad de Ingeniería, Universidad de Antioquia.
 
-**Autores:** Leonardo Jose Amaris Dominguez
+**Autor:** Leonardo Jose Amaris Dominguez
 
 ## Descripción
 
@@ -23,17 +23,14 @@ El informe completo está en `informe/`.
 ├── Cluster_Prediction.ipynb        # todo el código: exploración, experimentos y figuras
 ├── datos_multiusuario.parquet      # datos agregados de los 20 usuarios (evita consultar BigQuery)
 ├── resultados/                     # tablas (CSV, Excel, LaTeX) y figuras generadas
-└── informe/
-    ├── main.tex                    # informe en formato IEEE
-    ├── main.pdf
-    └── figuras/
+└── informe/                        # informe en PDF (formato IEEE)
 ```
 
 ## Requisitos del sistema
 
 - **Python 3.10 o superior.** El proyecto se ejecutó con Python 3.13 en Google Colab.
 - **Memoria:** 4 GB de RAM son suficientes para la parte experimental.
-- **Conexión a internet:** solo si se van a consultar los datos originales en BigQuery.
+- **Conexión a internet:** para instalar las dependencias y, si se quiere, consultar los datos originales en BigQuery.
 - **Cuenta de Google Cloud con un proyecto que tenga BigQuery activo:** solo para la Parte 1 (ver más abajo). La capa gratuita de BigQuery incluye 1 TB de consultas al mes.
 
 Dependencias principales: `numpy`, `pandas`, `scipy`, `matplotlib`, `pyarrow`, `openpyxl`, `jinja2` y `google-cloud-bigquery`. Las versiones están en `requirements.txt`.
@@ -45,7 +42,7 @@ El notebook tiene dos partes:
 | Parte | Celdas | Necesita BigQuery | Descripción |
 |---|---|---|---|
 | 1. Exploración | desde el inicio hasta antes de "Diseño experimental y análisis estadístico" | **Sí** (cada consulta lee unos 300 GB) | Consumo del clúster y prototipo del predictor con un usuario |
-| 2. Experimentos | desde "1. Configuración del experimento" hasta el final | **No**, si está `datos_multiusuario.parquet` | Experimento principal, robustez, sensibilidad y experimento ampliado |
+| 2. Experimentos | desde "Configuración del experimento" hasta el final | **No**, si está `datos_multiusuario.parquet` | Experimento principal, robustez, sensibilidad y experimento ampliado |
 
 Para reproducir los resultados del informe basta con la **Parte 2**, que corre en pocos minutos sin conexión a BigQuery.
 
@@ -53,7 +50,7 @@ Para reproducir los resultados del informe basta con la **Parte 2**, que corre e
 
 1. Abra `Cluster_Prediction.ipynb` en [Google Colab](https://colab.research.google.com/) (*Archivo → Subir notebook*).
 2. En el panel de archivos de la izquierda, suba `datos_multiusuario.parquet` a `/content`.
-3. Ejecute la celda **"1. Configuración del experimento"** y todas las siguientes (*Entorno de ejecución → Ejecutar después*).
+3. Ejecute la celda **"Configuración del experimento"** y todas las siguientes (*Entorno de ejecución → Ejecutar después*).
 4. Los resultados quedan en la carpeta `resultados/` y comprimidos en `resultados.zip`.
 
 Colab ya trae todas las dependencias.
@@ -62,14 +59,14 @@ Colab ya trae todas las dependencias.
 
 ```bash
 git clone https://github.com/USUARIO/REPOSITORIO.git
-cd SO_proyectofinal
+cd REPOSITORIO
 python -m venv venv
 source venv/bin/activate          # en Windows: venv\Scripts\activate
 pip install -r requirements.txt
 jupyter notebook Cluster_Prediction.ipynb
 ```
 
-Luego ejecute desde la celda **"1. Configuración del experimento"** hasta el final. El archivo `datos_multiusuario.parquet` debe estar en la misma carpeta que el notebook.
+Luego ejecute desde la celda **"Configuración del experimento"** hasta el final. El archivo `datos_multiusuario.parquet` debe estar en la misma carpeta que el notebook.
 
 ### Volver a descargar los datos desde BigQuery (opcional)
 
@@ -79,8 +76,8 @@ Solo es necesario para la Parte 1 o para regenerar el parquet desde cero.
 2. En la primera celda del notebook, reemplace `cluster-trace-511217` por el ID de su proyecto.
 3. Autenticación:
    - **En Colab:** la primera celda abre la ventana de autorización de Google.
-   - **En local:** instale el [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), ejecute `gcloud auth application-default login` y, en la primera celda, borre las dos líneas de `google.colab` y deje solo la creación del `client`.
-4. Para regenerar el parquet, borre o renombre `datos_multiusuario.parquet` y ejecute la celda **"2. Datos de varios usuarios"**.
+   - **En local:** instale el [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), ejecute `gcloud auth application-default login` y, en la primera celda, borre las dos líneas de `google.colab` (el `import` y la autenticación).
+4. Para regenerar el parquet, borre o renombre `datos_multiusuario.parquet` y ejecute la primera celda, la de **"Configuración del experimento"** y la de **"Datos de varios usuarios en una sola consulta"**.
    - Antes de lanzar la consulta, la celda muestra cuántos GB va a leer (unos 304 GB).
    - Si la consulta supera `LIMITE_GB`, la celda se detiene.
 
@@ -90,12 +87,12 @@ Solo es necesario para la Parte 1 o para regenerar el parquet desde cero.
 
 Al ejecutar la Parte 2 se crean en `resultados/`:
 
-- `resultados_experimento_ampliado.xlsx`: todas las tablas del experimento ampliado, una por hoja.
+- `resultados_experimento_ampliado.xlsx`: las tablas del experimento ampliado, una por hoja.
 - `tabla_medianas_ic95.csv`, `pruebas_costo.csv`, `sensibilidad_costo_falta.csv`, `robustez_m_k.csv`: experimento principal.
 - `*.tex`: tablas listas para LaTeX.
 - `fig_compromiso.png`, `fig_costo_boxplot.png`, `amp_fig_ranking.png`, `amp_fig_veredictos.png`: figuras a 300 ppp.
 
-Todos los resultados son reproducibles: los parámetros están en una sola celda y el bootstrap usa la semilla fija `SEED = 42`.
+Los parámetros del experimento principal están en una sola celda (el ampliado define los suyos aparte) y el bootstrap usa la semilla fija `SEED = 42`.
 
 ## Datos
 
