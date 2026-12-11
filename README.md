@@ -2,7 +2,7 @@
 
 Proyecto final del curso **Sistemas Operativos y Laboratorio**, Facultad de Ingeniería, Universidad de Antioquia.
 
-**Autores:** Leonardo Jose Amaris Dominguez, NOMBRE DEL COMPAÑERO
+**Autores:** Leonardo Jose Amaris Dominguez
 
 ## Descripción
 
