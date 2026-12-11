@@ -1,0 +1,14 @@
+\begin{table}
+\caption{Wilcoxon pareado (costo), corrección de Holm.}
+\label{tab:pruebas}
+\begin{tabular}{lrrrrrrr}
+\toprule
+referencia & dif_media & dif_mediana & shapiro_p & wilcoxon_p & r_rb & p_holm & significativo \\
+\midrule
+Persistencia (ayer) & -4.229800 & -2.126100 & 0.000000 & 0.001700 & -0.761900 & 0.006800 & True \\
+Media móvil 7d & -5.924300 & -1.629700 & 0.028300 & 0.002000 & -0.752400 & 0.006800 & True \\
+Máximo móvil 7d & -12.499500 & -0.483400 & 0.000000 & 0.621500 & -0.133300 & 0.621500 & False \\
+Simétrico (a=b) & -3.396000 & -1.636200 & 0.000300 & 0.002000 & -0.752400 & 0.006800 & True \\
+\bottomrule
+\end{tabular}
+\end{table}

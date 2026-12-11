@@ -1,0 +1,6 @@
+COSTO_FALTA,a_elegido,mediana Media móvil 7d,mediana Máximo móvil 7d,mediana Persistencia (ayer),mediana Simétrico (a=b),mediana Propuesto,gana,p_prop_vs_maxmovil
+1,1,11.015,20.788,10.095,10.195,10.195,Persistencia (ayer),0.0
+2,1,15.714,21.986,15.222,15.079,15.079,Simétrico (a=b),0.0
+5,2,29.812,25.578,29.739,29.734,25.93,Máximo móvil 7d,0.622
+10,5,53.308,31.564,53.139,50.337,34.57,Máximo móvil 7d,0.546
+20,20,100.3,42.607,99.939,91.518,43.603,Máximo móvil 7d,0.869

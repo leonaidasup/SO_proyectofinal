@@ -1,0 +1,17 @@
+propuesto,referencia,gana,empate,pierde
+Propuesto (a global),Media 7d + 2σ,10,16,1
+Propuesto (a global),Media móvil 7d,9,18,0
+Propuesto (a global),Máximo móvil 14d,10,17,0
+Propuesto (a global),Máximo móvil 3d,7,20,0
+Propuesto (a global),Máximo móvil 7d,7,19,1
+Propuesto (a global),Percentil 90 7d,3,20,4
+Propuesto (a global),Persistencia (ayer),12,15,0
+Propuesto (a global),Simétrico (a=b),10,17,0
+Propuesto (a por usuario),Media 7d + 2σ,13,14,0
+Propuesto (a por usuario),Media móvil 7d,8,19,0
+Propuesto (a por usuario),Máximo móvil 14d,16,11,0
+Propuesto (a por usuario),Máximo móvil 3d,10,17,0
+Propuesto (a por usuario),Máximo móvil 7d,10,17,0
+Propuesto (a por usuario),Percentil 90 7d,6,21,0
+Propuesto (a por usuario),Persistencia (ayer),12,15,0
+Propuesto (a por usuario),Simétrico (a=b),8,19,0

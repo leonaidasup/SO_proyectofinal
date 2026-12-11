@@ -1,0 +1,19 @@
+variable,costo_falta,metodo,a_mediana,a_min,a_max
+cpu_total,2,Propuesto (a global),1.0,1.0,1.0
+cpu_total,2,Propuesto (a por usuario),1.0,1.0,5.0
+cpu_total,5,Propuesto (a global),1.0,1.0,2.0
+cpu_total,5,Propuesto (a por usuario),3.0,1.0,50.0
+cpu_total,10,Propuesto (a global),3.0,2.0,5.0
+cpu_total,10,Propuesto (a por usuario),10.0,1.0,50.0
+mem_total,2,Propuesto (a global),1.0,1.0,1.0
+mem_total,2,Propuesto (a por usuario),1.0,1.0,10.0
+mem_total,5,Propuesto (a global),1.0,1.0,1.0
+mem_total,5,Propuesto (a por usuario),3.0,1.0,50.0
+mem_total,10,Propuesto (a global),3.0,2.0,5.0
+mem_total,10,Propuesto (a por usuario),10.0,1.0,50.0
+n_tareas,2,Propuesto (a global),1.0,1.0,1.0
+n_tareas,2,Propuesto (a por usuario),1.5,1.0,50.0
+n_tareas,5,Propuesto (a global),2.0,1.0,2.0
+n_tareas,5,Propuesto (a por usuario),4.0,1.0,50.0
+n_tareas,10,Propuesto (a global),5.0,3.0,10.0
+n_tareas,10,Propuesto (a por usuario),10.0,1.0,50.0
