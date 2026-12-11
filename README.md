@@ -62,7 +62,7 @@ Colab ya trae todas las dependencias.
 
 ```bash
 git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
+cd SO_proyectofinal
 python -m venv venv
 source venv/bin/activate          # en Windows: venv\Scripts\activate
 pip install -r requirements.txt
